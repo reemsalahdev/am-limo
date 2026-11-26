@@ -1,0 +1,147 @@
+import i18n from 'i18next';
+import { initReactI18next } from 'react-i18next';
+
+const resources = {
+  en: {
+    translation: {
+      "nav.home": "Home",
+      "nav.features": "Features",
+      "nav.fleet": "Our Fleet",
+      "nav.howItWorks": "How It Works",
+      "nav.bookNow": "Book Now",
+      "hero.title": "Premium Chauffeur & Transfer Services in Belgium",
+      "hero.subtitle": "Experience comfort, punctuality, and luxury with our top-tier private driver services.",
+      "hero.availability": "Available 24/7 across all parts of Belgium",
+      "form.from": "Pick-up Location",
+      "form.to": "Drop-off Location",
+      "form.date": "Date",
+      "form.time": "Time",
+      "form.carType": "Car Type",
+      "form.economic": "Economic",
+      "form.van": "Van (Groups/Family)",
+      "form.vip": "VIP Luxury",
+      "form.name": "Full Name",
+      "form.phone": "Phone / WhatsApp",
+      "form.submit": "Confirm Request via WhatsApp",
+      "features.title": "Why Choose Us?",
+      "features.1.title": "Affordable Rates",
+      "features.1.desc": "Competitive pricing tailored to your needs across Belgium.",
+      "features.2.title": "Comfort & Cleanliness",
+      "features.2.desc": "Impeccably clean vehicles for a relaxing ride.",
+      "features.3.title": "Punctuality",
+      "features.3.desc": "We value your time, always arriving exactly when needed.",
+      "features.4.title": "Professional Drivers",
+      "features.4.desc": "Multilingual experts knowing the best routes in Belgium.",
+      "fleet.title": "Our Fleet",
+      "fleet.economic.title": "Economic Cars",
+      "fleet.economic.desc": "Perfect for solo travelers and budget trips.",
+      "fleet.van.title": "Vans",
+      "fleet.van.desc": "Ideal for families, large groups, and multiple luggage.",
+      "fleet.vip.title": "VIP Cars",
+      "fleet.vip.desc": "For business executives and luxury services.",
+      "how.title": "How It Works",
+      "how.1": "Set Locations & Time",
+      "how.2": "Choose Your Vehicle",
+      "how.3": "Confirm & Chat on WhatsApp"
+    }
+  },
+  fr: {
+    translation: {
+      "nav.home": "Accueil",
+      "nav.features": "Caractéristiques",
+      "nav.fleet": "Notre Flotte",
+      "nav.howItWorks": "Comment ça marche",
+      "nav.bookNow": "Réserver",
+      "hero.title": "Service de Chauffeur & Transfert Premium en Belgique",
+      "hero.subtitle": "Vivez le confort, la ponctualité et le luxe avec nos services de transfert privé.",
+      "hero.availability": "Disponible 24/7 dans toute la Belgique",
+      "form.from": "Lieu de prise en charge",
+      "form.to": "Lieu de dépose",
+      "form.date": "Date",
+      "form.time": "Heure",
+      "form.carType": "Type de voiture",
+      "form.economic": "Économique",
+      "form.van": "Van (Groupes/Famille)",
+      "form.vip": "Luxe VIP",
+      "form.name": "Nom Complet",
+      "form.phone": "Téléphone / WhatsApp",
+      "form.submit": "Confirmer via WhatsApp",
+      "features.title": "Pourquoi nous choisir?",
+      "features.1.title": "Tarifs Abordables",
+      "features.1.desc": "Des prix compétitifs adaptés à vos besoins partout en Belgique.",
+      "features.2.title": "Confort & Propreté",
+      "features.2.desc": "Des véhicules impeccables pour un trajet relaxant.",
+      "features.3.title": "Ponctualité",
+      "features.3.desc": "Nous valorisons votre temps, arrivant toujours à l'heure.",
+      "features.4.title": "Chauffeurs Professionnels",
+      "features.4.desc": "Experts multilingues connaissant les meilleurs itinéraires en Belgique.",
+      "fleet.title": "Notre Flotte",
+      "fleet.economic.title": "Voitures Économiques",
+      "fleet.economic.desc": "Parfait pour les voyageurs en solo.",
+      "fleet.van.title": "Vans",
+      "fleet.van.desc": "Idéal pour les familles et les bagages multiples.",
+      "fleet.vip.title": "Voitures VIP",
+      "fleet.vip.desc": "Pour les cadres et les services de luxe.",
+      "how.title": "Comment ça marche",
+      "how.1": "Définir Lieux & Heure",
+      "how.2": "Choisissez votre véhicule",
+      "how.3": "Confirmez via WhatsApp"
+    }
+  },
+  nl: {
+    translation: {
+      "nav.home": "Startpagina",
+      "nav.features": "Kenmerken",
+      "nav.fleet": "Ons Wagenpark",
+      "nav.howItWorks": "Hoe het werkt",
+      "nav.bookNow": "Boek Nu",
+      "hero.title": "Premium Chauffeur & Transferdiensten in België",
+      "hero.subtitle": "Ervaar comfort, stiptheid en luxe met onze privé-transferdiensten.",
+      "hero.availability": "24/7 beschikbaar in heel België",
+      "form.from": "Ophaallocatie",
+      "form.to": "Afzetlocatie",
+      "form.date": "Datum",
+      "form.time": "Tijd",
+      "form.carType": "Type Auto",
+      "form.economic": "Economisch",
+      "form.van": "Busje (Groepen/Familie)",
+      "form.vip": "VIP Luxe",
+      "form.name": "Volledige Naam",
+      "form.phone": "Telefoon / WhatsApp",
+      "form.submit": "Bevestig via WhatsApp",
+      "features.title": "Waarom voor ons kiezen?",
+      "features.1.title": "Betaalbare Tarieven",
+      "features.1.desc": "Concurrerende prijzen afgestemd op uw behoeften in heel België.",
+      "features.2.title": "Comfort & Netheid",
+      "features.2.desc": "Onberispelijk schone voertuigen voor een ontspannen rit.",
+      "features.3.title": "Stiptheid",
+      "features.3.desc": "Wij waarderen uw tijd en komen altijd op tijd.",
+      "features.4.title": "Professionele Chauffeurs",
+      "features.4.desc": "Meertalige experts die de beste routes in België kennen.",
+      "fleet.title": "Ons Wagenpark",
+      "fleet.economic.title": "Economische Auto's",
+      "fleet.economic.desc": "Perfect voor individuele reizigers.",
+      "fleet.van.title": "Busjes",
+      "fleet.van.desc": "Ideaal voor families en veel bagage.",
+      "fleet.vip.title": "VIP Auto's",
+      "fleet.vip.desc": "Voor zakelijke leidinggevenden en luxe diensten.",
+      "how.title": "Hoe het werkt",
+      "how.1": "Stel Locaties & Tijd In",
+      "how.2": "Kies Uw Voertuig",
+      "how.3": "Bevestig via WhatsApp"
+    }
+  }
+};
+
+i18n
+  .use(initReactI18next)
+  .init({
+    resources,
+    lng: "en",
+    fallbackLng: "en",
+    interpolation: {
+      escapeValue: false
+    }
+  });
+
+export default i18n;

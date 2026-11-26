@@ -1,0 +1,221 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #F9F6F0;
+    color: #0F172A;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    transition: background-color 300ms, color 300ms;
+  }
+
+  .dark body {
+    background-color: #221C1E;
+    color: #F8FAFC;
+  }
+
+  main {
+    display: block;
+  }
+
+  section {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  ::selection {
+    background: rgba(158, 27, 50, 0.3);
+    color: #9E1B32;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #F9F6F0;
+  }
+
+  .dark ::-webkit-scrollbar-track {
+    background: #221C1E;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #9E1B32;
+    border-radius: 3px;
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    background: #C4A676;
+  }
+}
+
+@layer components {
+
+  /* ─── Glass Morphism ────────────────────────────── */
+  .glass {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(158, 27, 50, 0.25);
+  }
+
+  .dark .glass {
+    background: rgba(46, 37, 41, 0.88);
+    border: 1px solid rgba(196, 166, 118, 0.25);
+  }
+
+  /* ─── Text Gradients ────────────────────────────── */
+  .text-gradient {
+    background: linear-gradient(135deg, #9E1B32 0%, #821327 50%, #680D1D 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .dark .text-gradient {
+    background: linear-gradient(135deg, #FFFFFF 0%, #E4D3B4 40%, #C4A676 80%, #E4D3B4 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 4s linear infinite;
+  }
+
+  /* ─── Gold Line Divider ─────────────────────────── */
+  .gold-line {
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, #9E1B32, transparent);
+  }
+
+  .dark .gold-line {
+    background: linear-gradient(90deg, transparent, #C4A676, transparent);
+  }
+
+  /* ─── Luxury Button ─────────────────────────────── */
+  .btn-luxury {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #9E1B32 0%, #821327 100%);
+    color: #FFFFFF;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 25px rgba(158, 27, 50, 0.35);
+  }
+
+  .dark .btn-luxury {
+    background: linear-gradient(135deg, #9E1B32 0%, #821327 100%);
+    color: #FFFFFF;
+    box-shadow: 0 4px 25px rgba(158, 27, 50, 0.35);
+  }
+
+  .btn-luxury:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 45px rgba(158, 27, 50, 0.5);
+  }
+
+  /* ─── Form Input ────────────────────────────────── */
+  .input-luxury {
+    @apply w-full rounded-xl py-3.5 pl-12 pr-4 text-slate-950 dark:text-white text-sm font-extrabold tracking-wide;
+    background: #FFFFFF;
+    border: 2px solid #CBD5E1;
+    outline: none;
+    transition: all 0.3s ease;
+    font-family: 'Inter', sans-serif;
+    color: #0F172A;
+  }
+
+  .input-luxury::placeholder {
+    color: #475569;
+    font-weight: 600;
+  }
+
+  .dark .input-luxury {
+    background: #352B30;
+    border: 2px solid rgba(196, 166, 118, 0.45);
+    color: #FFFFFF;
+  }
+
+  .dark .input-luxury::placeholder {
+    color: rgba(246, 197, 71, 0.85);
+    font-weight: 600;
+  }
+
+  .input-luxury:focus {
+    border-color: #9E1B32;
+    background: #FFFFFF;
+    box-shadow: 0 0 18px rgba(158, 27, 50, 0.25);
+  }
+
+  .dark .input-luxury:focus {
+    border-color: #F6C547;
+    background: #2E2529;
+    box-shadow: 0 0 20px rgba(246, 197, 71, 0.35);
+  }
+
+  /* Native Date & Time picker indicator icons visibility */
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="time"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.9;
+    filter: invert(0.1);
+  }
+
+  .dark input[type="date"]::-webkit-calendar-picker-indicator,
+  .dark input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.9) sepia(1) saturate(5) hue-rotate(350deg);
+  }
+
+  .select-luxury {
+    @apply input-luxury appearance-none cursor-pointer;
+  }
+
+  .select-luxury option {
+    background: #FFFFFF;
+    color: #0F172A;
+    font-weight: 700;
+  }
+
+  .dark .select-luxury option {
+    background: #352B30;
+    color: white;
+    font-weight: 700;
+  }
+
+  /* ─── Section Title ─────────────────────────────── */
+  .section-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: #9E1B32;
+  }
+
+  .dark .section-label {
+    color: #C4A676;
+  }
+
+  /* ─── Particle Dot ──────────────────────────────── */
+  .dot-grid {
+    background-image: radial-gradient(rgba(158, 27, 50, 0.12) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+
+  .dark .dot-grid {
+    background-image: radial-gradient(rgba(196, 166, 118, 0.15) 1px, transparent 1px);
+  }
+}
